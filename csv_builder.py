@@ -119,9 +119,11 @@ if uploaded_file:
 
         csv = df.to_csv(index=False).encode("utf-8")
 
+        output_name = uploaded_file.name.rsplit(".", 1)[0] + ".csv"
+
         st.download_button(
             label="Download CSV",
             data=csv,
-            file_name="converted_file.csv",
+            file_name=output_name,
             mime="text/csv"
-        )
+            )
